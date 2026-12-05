@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#433D8B">
+  <meta name="description" content="BookSwap Club: compartilhe livros, faça trocas e colecione cartas literárias.">
+  <title>BookSwap Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Splash screen: primeira tela apresentada ao abrir o app -->
+  <section class="splash" id="splash" aria-label="Abertura BookSwap Club">
+    <div class="splash-stars">✦　✧　✦</div>
+    <div class="magic-book" aria-hidden="true"><span>📖</span></div>
+    <p class="splash-kicker">CLUBE DE LEITURA & TROCAS</p>
+    <h1>Book<span>Swap</span> Club</h1>
+    <p class="splash-subtitle">Cada livro abre um novo mundo.</p>
+    <div class="loading-track"><div></div></div>
+    <button class="splash-enter" id="enterApp">Entrar no clube ✨</button>
+  </section>
+
+  <div class="app-shell" id="appShell">
+    <header class="app-header">
+      <div class="topline">
+        <div class="brand">📚 Book<span>Swap</span> Club</div>
+        <button class="avatar" id="headerAvatar" aria-label="Abrir perfil">L</button>
+      </div>
+      <div class="greeting">
+        <small>OLÁ, LEITOR(A)! ✨</small>
+        <h1>Que aventura vamos ler hoje?</h1>
+      </div>
+      <div class="xp-panel">
+        <div class="xp-row"><b>⭐ Nível <span id="level">1</span> · Explorador</b><span><b id="xp">0</b>/100 XP</span></div>
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Tela 1: Explorar livros -->
+      <section class="page active" id="explore">
+        <label class="search-box">🔎 <input id="searchInput" type="search" placeholder="Buscar título, autor ou gênero..." aria-label="Buscar livros"></label>
+        <div class="section-heading"><h2>Escolha sua próxima leitura</h2><span class="muted" id="bookCount">0 livros</span></div>
+        <div class="chips" id="filters">
+          <button class="chip active" data-filter="Todos">Todos</button>
+          <button class="chip" data-filter="Fantasia">🪄 Fantasia</button>
+          <button class="chip" data-filter="Sci-Fi">🚀 Sci-Fi</button>
+          <button class="chip" data-filter="Mangá">🎌 Mangá</button>
+          <button class="chip" data-filter="Suspense">🕵️ Suspense</button>
+        </div>
+        <div class="section-heading"><h2>📖 Livros disponíveis</h2><span class="muted">Encontre sua próxima história</span></div>
+        <div class="books-grid" id="bookList"></div>
+
+        <div class="section-heading"><h2>➕ Compartilhe um livro</h2></div>
+        <form class="panel add-form" id="addBookForm">
+          <input id="newTitle" maxlength="70" placeholder="Título do livro" required>
+          <input id="newAuthor" maxlength="50" placeholder="Autor(a)" required>
+          <select id="newGenre" aria-label="Gênero do livro">
+            <option>Fantasia</option><option>Sci-Fi</option><option>Mangá</option><option>Suspense</option>
+          </select>
+          <button class="primary" type="submit">Cadastrar para troca +10 XP</button>
+        </form>
+      </section>
+
+      <!-- Tela 2: Empréstimos e solicitações -->
+      <section class="page" id="loans">
+        <div class="section-heading"><h2>🤝 Meus empréstimos</h2><span class="muted">Sua estante em movimento</span></div>
+        <div id="loanList"></div>
+      </section>
+
+      <!-- Tela 3: Álbum de cards -->
+      <section class="page" id="album">
+        <div class="album-hero">
+          <div><h2>Álbum Literário</h2><p>Abra pacotes e complete sua coleção!</p><b id="cardProgress">0 / 6 cartas</b></div>
+          <div class="album-symbol">🎴</div>
+        </div>
+        <button class="primary pack-button" id="openPack">🎁 Abrir pacote literário</button>
+        <p class="muted centered">Cada pacote revela uma carta ainda não descoberta.</p>
+        <div class="section-heading"><h2>Suas cartas</h2><span class="muted">Colecione todas</span></div>
+        <div class="cards-grid" id="cardGrid"></div>
+        <div class="mission panel"><b>🎯 Missão do leitor</b><p>Cadastre um livro ou solicite uma troca para ganhar XP. Abra pacotes para descobrir personagens!</p></div>
+      </section>
+
+      <!-- Tela 4: Perfil do leitor -->
+      <section class="page" id="profile">
+        <div class="panel profile-panel">
+          <div class="profile-avatar" id="profileAvatar">🧑‍🚀</div>
+          <h2 id="profileName">Leitor(a) iniciante</h2>
+          <p class="muted">Explorador(a) de mundos e histórias</p>
+          <button class="secondary" id="editName">✏️ Editar apelido</button>
+          <div class="stats">
+            <div class="stat"><b id="statLoans">0</b><small>Solicitações</small></div>
+            <div class="stat"><b id="statCards">0</b><small>Cards</small></div>
+            <div class="stat"><b id="statTotalXp">0</b><small>XP total</small></div>
+          </div>
+        </div>
+        <div class="panel mission"><b>🏆 Próxima conquista</b><p>Complete seu álbum de cartas e torne-se uma Lenda Literária!</p></div>
+      </section>
+    </main>
+
+    <!-- Navegação inferior fixa, pensada para uso com o polegar -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-button active" data-page="explore"><span>🔎</span>Explorar</button>
+      <button class="nav-button" data-page="loans"><span>🤝</span>Empréstimos</button>
+      <button class="nav-button" data-page="album"><span>🎴</span>Álbum</button>
+      <button class="nav-button" data-page="profile"><span>👤</span>Perfil</button>
+    </nav>
+  </div>
+
+  <!-- Janela de recompensa instantânea -->
+  <div class="modal-backdrop" id="rewardModal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle">
+    <div class="reward-modal">
+      <div class="reward-art" id="rewardEmoji">🎁</div>
+      <h2 id="rewardTitle">Nova carta!</h2>
+      <p id="rewardText">Você encontrou uma carta literária.</p>
+      <button class="primary" id="closeReward">Continuar explorando ✨</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
